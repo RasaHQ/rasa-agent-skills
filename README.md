@@ -4,6 +4,15 @@ A collection of skills for AI coding agents working with [Rasa CALM](https://ras
 
 Skills follow the [Agent Skills](https://agentskills.io/) format.
 
+## Plugin Manifest
+
+This repo is packaged as a plugin per the
+[Agent Plugins Specification](https://github.com/agentplugins/agent-plugins-spec),
+described by `plugin.json` at the repo root. Any client that conforms to the spec can
+load these skills directly from this repository, discovering them under `skills/`
+the same way this repo already lays them out — no changes to `SKILL.md` files or
+their frontmatter are needed for that.
+
 ## Versioning
 
 Each skill has two version fields in its frontmatter:
@@ -18,6 +27,9 @@ release, bump `rasa_version` to match. For example, if a skill gains a section a
 feature added in Rasa 3.17.0, update `rasa_version` from `">=3.14.0"` to `">=3.17.0"`.
 If a feature is later removed or replaced, add an upper bound
 (e.g. `">=3.14.0,<3.17.0"`).
+
+`plugin.json`'s own `version` field is separate from both of these — it tracks the
+version of the plugin package (this repo) as a whole, not any individual skill.
 
 ## Available Skills
 
