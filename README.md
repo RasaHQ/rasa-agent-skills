@@ -13,6 +13,11 @@ load these skills directly from this repository, discovering them under `skills/
 the same way this repo already lays them out — no changes to `SKILL.md` files or
 their frontmatter are needed for that.
 
+Claude Code's own plugin loader expects the manifest at `.claude-plugin/plugin.json`
+instead of the repo root, so an identical copy is kept there too. The two files should
+be updated together — Claude Code ignores fields it doesn't recognize (like `$schema`),
+so one manifest's content satisfies both locations without divergence in practice.
+
 ## Versioning
 
 Each skill has two version fields in its frontmatter:
