@@ -1,3 +1,6 @@
+<img src="assets/logo.png" width="96" alt="Rasa">
+
+
 # Rasa Agent Skills
 
 A collection of skills for AI coding agents working with [Rasa CALM](https://rasa.com/docs/). Skills are packaged instructions that guide agents through building, configuring, and testing Rasa conversational AI agents.
@@ -14,9 +17,10 @@ the same way this repo already lays them out — no changes to `SKILL.md` files 
 their frontmatter are needed for that.
 
 Claude Code's own plugin loader expects the manifest at `.claude-plugin/plugin.json`
-instead of the repo root, so an identical copy is kept there too. The two files should
-be updated together — Claude Code ignores fields it doesn't recognize (like `$schema`),
-so one manifest's content satisfies both locations without divergence in practice.
+instead of the repo root, and Cursor expects `.cursor-plugin/plugin.json`. Both are
+copies of the root manifest plus one client-specific listing field for the logo
+(`icon` for Claude, `logo` for Cursor), which the Agent Plugins schema does not allow
+at the root. Keep the three files in sync when changing shared metadata.
 
 ## Versioning
 
