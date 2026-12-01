@@ -14,5 +14,6 @@
     "calm",
     "conversational-ai",
     "agent-skills"
-  ]
+  ],
+  "icon": "./assets/logo.png"
 }
