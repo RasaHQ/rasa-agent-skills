@@ -325,7 +325,18 @@ Write response templates in Rasa CALM domain files. Covers variations, buttons, 
 
 ## Installation
 
-See: [Documentation - Rasa MCP Tools](https://rasa.com/docs/pro/installation/rasa-mcp-tools/)
+**Claude Code** (plugin):
+
+```
+/plugin marketplace add RasaHQ/rasa-agent-skills
+/plugin install rasa-agent-skills@rasa
+```
+
+**Any client, with Rasa Pro installed:** `rasa tools init`. See
+[Documentation - Rasa MCP Tools](https://rasa.com/docs/pro/installation/rasa-mcp-tools/).
+That also sets up the `rasa-tools` MCP server, which the plugin install does not.
+
+Codex and Cursor plugin installs are not yet tested.
 
 ## Usage
 

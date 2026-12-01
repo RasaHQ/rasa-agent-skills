@@ -1,0 +1,14 @@
+{
+  "name": "rasa",
+  "description": "Rasa plugins for AI coding agents",
+  "owner": {
+    "name": "Rasa"
+  },
+  "plugins": [
+    {
+      "name": "rasa-agent-skills",
+      "source": "./",
+      "description": "Skills for AI coding agents building, configuring, and testing Rasa CALM conversational AI assistants."
+    }
+  ]
+}
