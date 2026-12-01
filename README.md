@@ -4,6 +4,20 @@ A collection of skills for AI coding agents working with [Rasa CALM](https://ras
 
 Skills follow the [Agent Skills](https://agentskills.io/) format.
 
+## Plugin Manifest
+
+This repo is packaged as a plugin per the
+[Agent Plugins Specification](https://github.com/agentplugins/agent-plugins-spec),
+described by `plugin.json` at the repo root. Any client that conforms to the spec can
+load these skills directly from this repository, discovering them under `skills/`
+the same way this repo already lays them out — no changes to `SKILL.md` files or
+their frontmatter are needed for that.
+
+Claude Code's own plugin loader expects the manifest at `.claude-plugin/plugin.json`
+instead of the repo root, so an identical copy is kept there too. The two files should
+be updated together — Claude Code ignores fields it doesn't recognize (like `$schema`),
+so one manifest's content satisfies both locations without divergence in practice.
+
 ## Versioning
 
 Each skill has two version fields in its frontmatter:
@@ -18,6 +32,9 @@ release, bump `rasa_version` to match. For example, if a skill gains a section a
 feature added in Rasa 3.17.0, update `rasa_version` from `">=3.14.0"` to `">=3.17.0"`.
 If a feature is later removed or replaced, add an upper bound
 (e.g. `">=3.14.0,<3.17.0"`).
+
+`plugin.json`'s own `version` field is separate from both of these — it tracks the
+version of the plugin package (this repo) as a whole, not any individual skill.
 
 ## Available Skills
 
@@ -324,7 +341,18 @@ Write response templates in Rasa CALM domain files. Covers variations, buttons, 
 
 ## Installation
 
-See: [Documentation - Rasa MCP Tools](https://rasa.com/docs/pro/installation/rasa-mcp-tools/)
+**Claude Code** (plugin):
+
+```
+/plugin marketplace add RasaHQ/rasa-agent-skills
+/plugin install rasa-agent-skills@rasa
+```
+
+**Any client, with Rasa Pro installed:** `rasa tools init`. See
+[Documentation - Rasa MCP Tools](https://rasa.com/docs/pro/installation/rasa-mcp-tools/).
+That also sets up the `rasa-tools` MCP server, which the plugin install does not.
+
+Codex and Cursor plugin installs are not yet tested.
 
 ## Usage
 
